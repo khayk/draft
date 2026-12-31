@@ -45,7 +45,7 @@ var options = [
 ];
 
 var opt = options[0];
-var dir = cfg.bibleDir('en-kjv-usfm+').from;
+var dir = cfg.bibleDir('en-kjv+').from;
 
 
 

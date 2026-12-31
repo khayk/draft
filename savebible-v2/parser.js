@@ -14,9 +14,7 @@ var measur = new help.Measurer();
 var NL     = cmn.NL;
 
 var dirNames = [
-  'en-kjv-usfm+',
-  'en-kjv-usfm'
-  // 'en-kjv-usfm+ [saved]'
+  'en-kjv+'
 ];
 
 var bids = ['MAT'];

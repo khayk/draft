@@ -77,18 +77,15 @@ function benchmarkAllWordsSearch() {
 }
 
 startupInitialization();
-benchmarkBibleLoad('en-kjv-usfm+');
+benchmarkBibleLoad('en-kjv+');
 
 var usfm = benchmarkBibleRendering('usfm');
 var text = benchmarkBibleRendering('text');
 
 fs.mkdirsSync(cfg.tmpDir());
-fs.writeFileSync(cfg.tmpDir() + 'usfm', usfm);
-fs.writeFileSync(cfg.tmpDir() + 'text', text);
+fs.writeFileSync(cfg.tmpDir() + 'benchmark.usfm', usfm);
+fs.writeFileSync(cfg.tmpDir() + 'benchmark.txt', text);
 benchmarkAllWordsSearch();
 
-fs.writeFileSync(cfg.tmpDir() + 'usfm', usfm);
-fs.writeFileSync(cfg.tmpDir() + 'text', text);
-
 // save as we want
-// lb.saveBible(cfg.bibleDir('en-kjv-usfm+').to, bible, {});
+// lb.saveBible(cfg.bibleDir('en-kjv+').to, bible, {});

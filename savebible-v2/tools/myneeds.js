@@ -22,9 +22,9 @@
   ];
 
   var dirNames = [
-    'am-eab-usfm-from-text',
-    'en-kjv-usfm+',
-    'ru-synod-usfm-from-text [saved]'
+    'hy-eab',
+    'en-kjv+',
+    'ru-synod'
   ];
 
   var bids = ['SIR'];
