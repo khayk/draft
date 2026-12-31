@@ -28,6 +28,9 @@ node_modules
 .lock-wscript
 *.sublime-workspace
 
+# macOS Finder metadata
+.DS_Store
+
 # Non repo data
 savebible/attempt2/
 savebible/attempt3/
