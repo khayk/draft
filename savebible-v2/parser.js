@@ -27,6 +27,8 @@ var htmlRenderer         = new rnd.HtmlRenderer();
 var parser               = new lb.Parser();
 //var parser               = new lb.Parser(TH.arrayIgnored());
 
+fse.mkdirsSync(cfg.tmpDir());
+
 measur.begin('loading bible: ');
 bids.forEach(function(bid) {
   dirNames.forEach(function(dn) {
@@ -41,11 +43,11 @@ bids.forEach(function(bid) {
     var root = parser.parse(str);
     console.log('nodes count: ', root.count());
 
-    fse.writeFileSync('data.pretty', prettyRenderer.renderNode(root, 0, 0));
-    fse.writeFileSync('data.usfm', usfmRenderer.renderNode(root, 0, 0));
-    //fse.writeFileSync('data.indented-usfm', indentedUsfmRenderer.renderNode(root, 0, 0));
-    fse.writeFileSync('data.text', textRenderer.renderNode(root, 0, 0));
-    fse.writeFileSync('data.html', htmlRenderer.renderNode(root, 0, 0));
+    fse.writeFileSync(cfg.tmpDir() + 'data.pretty', prettyRenderer.renderNode(root, 0, 0));
+    fse.writeFileSync(cfg.tmpDir() + 'data.usfm', usfmRenderer.renderNode(root, 0, 0));
+    //fse.writeFileSync(cfg.tmpDir() + 'data.indented-usfm', indentedUsfmRenderer.renderNode(root, 0, 0));
+    fse.writeFileSync(cfg.tmpDir() + 'data.text', textRenderer.renderNode(root, 0, 0));
+    fse.writeFileSync(cfg.tmpDir() + 'data.html', htmlRenderer.renderNode(root, 0, 0));
   });
 });
 measur.end();
