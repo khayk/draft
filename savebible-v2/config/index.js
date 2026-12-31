@@ -66,32 +66,26 @@ var cfg = (function() {
 })();
 
 
-// make sure that logging directory do exists
-function createLogDirectory(loggerConfig) {
+function resolveLogFilenames(loggerConfig) {
   if (_.isUndefined(loggerConfig))
     throw new Error('Application is not configured properly! Check file `config/config.json`.');
 
-  loggerConfig.appenders.forEach(function(entry) {
-    if (!_.isUndefined(entry.filename)) {
-      entry.filename = entry.filename.replace('${data.output}', cfg.outputDir());
-      var ld = path.dirname(entry.filename);
-      fse.mkdirsSync(ld);
-    }
+  _.forEach(loggerConfig.appenders, function(appender) {
+    if (!_.isUndefined(appender.filename))
+      appender.filename = appender.filename.replace('${data.output}', cfg.outputDir());
   });
 }
 
 var loggerConfig = nconf.get('log4js');
-createLogDirectory(loggerConfig);
+resolveLogFilenames(loggerConfig);
 
-// if started from mocha we can disable logging
-var cmd = nconf.argv().get('$0');
-if (path.basename(cmd) === '_mocha') {
-  // disable logging for all loggers
-  loggerConfig.levels = {'[all]': 'ERROR'};
-}
+// keep the test report free of log messages
+var program = path.basename(nconf.argv().get('$0'), '.js');
+if (program === 'mocha')
+  loggerConfig.categories.default.level = 'error';
 
 // configure logging and process with our modules
-log4js.configure(loggerConfig, {});
+log4js.configure(loggerConfig);
 log4js.getLogger().info('root dir: ' + root);
 
 function logFileLoading(filename) {
