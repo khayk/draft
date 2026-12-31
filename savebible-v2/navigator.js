@@ -4,6 +4,7 @@ var lb          = require('./lib/bible');
 var rndr        = require('./lib/renderers');
 var cmn         = require('./lib/common');
 var help        = require('./helpers');
+var bibles      = require('./bibles');
 var readline    = require('readline');
 var measur      = new help.Measurer();
 
@@ -22,18 +23,12 @@ var startupInitialization = function() {
 
 startupInitialization();
 
-var inputs = [
-  ['en-kjv+',  'en', 'kjv'],
-  ['ru-synod', 'ru', 'synod'],
-  ['hy-eab',   'hy', 'eab']
-];
-
 var bsArray = [];
 var pretty  = {};
 
 var opts = {cs: false, ww: false, op: 'and'};
 
-inputs.forEach(function(input) {
+bibles.forEach(function(input) {
   measur.begin('loading bible: ' + input[0]);
   var bible = lb.loadBible(cfg.bibleDir(input[0]).from, {
     ignoredTags: TH.arrayIgnored(),

@@ -42,9 +42,8 @@ All three Bibles are searched at once. At the `ENTER>` prompt, type:
 node app.js
 ```
 
-Converts the English Bible to plain text, formatted text, HTML and USFM, and counts its chapters and verses.
-The result is saved in `output/bibles/`, with one file per book and one `.all` file per format.
-To export the other Bibles, add them to `inputs` in `app.js`.
+Converts all three Bibles to plain text, formatted text, HTML and USFM, and counts their chapters and verses.
+Each Bible gets its own folder in `output/bibles/`, with one file per book and one `.all` file per format.
 
 ## Other scripts
 
@@ -70,6 +69,7 @@ The tests need `config/config.json`, but not the Bible texts.
 
 | Path               | Contents                                                          |
 |--------------------|-------------------------------------------------------------------|
+| `bibles.js`        | list of the Bibles to search and export                           |
 | `lib/bible.js`     | Bible, book, chapter and verse objects, USFM parser, load and save |
 | `lib/renderers.js` | output formats                                                    |
 | `lib/search-v2.js` | search index and queries                                          |

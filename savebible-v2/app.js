@@ -12,6 +12,7 @@
   var rndr     = require('./lib/renderers');
   var help     = require('./helpers');
   var bi       = require('./tools/bible-info.js');
+  var bibles   = require('./bibles');
 
   //var log      = log4js.getLogger('app');
   var measur   = new help.Measurer();
@@ -54,18 +55,7 @@
     renderer: new rndr.HtmlRenderer()
   }];
 
-  // var inputs = [
-  //   ['ru-synod-usfm-from-text', 'ru', 'synod'],
-  //   ['en-kjv-usfm+',            'en', 'kjv'],
-  //   ['am-eab-usfm-from-text',   'hy', 'eab']
-  // ];
-  var inputs = [
-    ['en-kjv+', 'en', 'kjv'],
-//    ['ru-synod-usfm-from-text', 'ru', 'synod'],
-//    ['am-eab-usfm-from-text',   'hy', 'eab']
-  ];
-
-  inputs.forEach(function(input) {
+  bibles.forEach(function(input) {
     measur.begin('loading bible: ' + input[0]);
     var bible = lb.loadBible(cfg.bibleDir(input[0]).from, {
       strictFilename: false,
