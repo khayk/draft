@@ -12,7 +12,6 @@
     "url": "https://github.com/khayk/draft"
   },
   "dependencies": {
-    "chai": "^3.5.0",
     "colors": "^1.1.2",
     "fs-extra": "^0.30.0",
     "lodash": "^4.17.3",
@@ -20,5 +19,13 @@
     "nconf": "^0.8.4",
     "path-is-absolute": "^1.0.0"
   },
-  "readme": "README.md"
+  "readme": "README.md",
+  "devDependencies": {
+    "chai": "^3.5.0",
+    "mocha": "^12.0.3"
+  },
+  "scripts": {
+    "start": "node navigator.js",
+    "test": "mocha"
+  }
 }
